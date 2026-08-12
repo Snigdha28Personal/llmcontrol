@@ -37,9 +37,9 @@ export const ModelsView: React.FC<ModelsViewProps> = ({ modelsData }) => {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-800 pb-4">
-        <h1 className="text-xl font-bold text-white">Model Performance & Smart Routing Registry</h1>
-        <p className="text-xs text-slate-400">
+      <div className="border-b border-zinc-800 pb-4">
+        <h1 className="text-xl font-bold text-zinc-100">Model Performance & Smart Routing Registry</h1>
+        <p className="text-xs text-zinc-400">
           Compare models by Quality Score, Cost Efficiency (Quality / $ Index), P95 Latency, and configure smart routing rules.
         </p>
       </div>
@@ -50,31 +50,31 @@ export const ModelsView: React.FC<ModelsViewProps> = ({ modelsData }) => {
           <div key={m.model_key} className="glass-panel glass-panel-hover rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">{m.metadata.provider} • {m.metadata.tier}</span>
-                <h3 className="text-lg font-bold text-white">{m.metadata.name}</h3>
+                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">{m.metadata.provider} • {m.metadata.tier}</span>
+                <h3 className="text-lg font-bold text-zinc-100">{m.metadata.name}</h3>
               </div>
-              <Cpu className="h-6 w-6 text-slate-400" />
+              <Cpu className="h-6 w-6 text-zinc-400" />
             </div>
 
-            <div className="space-y-2 pt-2 border-t border-slate-800 text-xs">
+            <div className="space-y-2 pt-2 border-t border-zinc-800 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-400">Quality Score:</span>
+                <span className="text-zinc-400">Quality Score:</span>
                 <strong className="text-emerald-400">{Math.round(m.avg_quality_score * 100)}%</strong>
               </div>
 
               <div className="flex justify-between">
-                <span className="text-slate-400">Avg Request Cost:</span>
-                <strong className="font-mono text-slate-200">${m.avg_cost_per_request}</strong>
+                <span className="text-zinc-400">Avg Request Cost:</span>
+                <strong className="font-mono text-zinc-200">${m.avg_cost_per_request}</strong>
               </div>
 
               <div className="flex justify-between">
-                <span className="text-slate-400">P95 Latency:</span>
-                <strong className="font-mono text-slate-200">{m.p95_latency_ms}ms</strong>
+                <span className="text-zinc-400">P95 Latency:</span>
+                <strong className="font-mono text-zinc-200">{m.p95_latency_ms}ms</strong>
               </div>
 
-              <div className="flex justify-between pt-1 border-t border-slate-800/60">
-                <span className="text-slate-400 font-medium">Quality / $ Index:</span>
-                <strong className="font-bold text-cyan-400">{m.quality_per_dollar_index}</strong>
+              <div className="flex justify-between pt-1 border-t border-zinc-800/60">
+                <span className="text-zinc-400 font-medium">Quality / $ Index:</span>
+                <strong className="font-bold text-emerald-400">{m.quality_per_dollar_index}</strong>
               </div>
             </div>
           </div>
@@ -82,24 +82,24 @@ export const ModelsView: React.FC<ModelsViewProps> = ({ modelsData }) => {
       </div>
 
       {/* Smart Model Routing Policy Panel */}
-      <div className="glass-panel rounded-xl p-6 space-y-4 border border-cyan-500/20">
+      <div className="glass-panel rounded-xl p-6 space-y-4 border border-emerald-800/40">
         <div className="flex items-center space-x-2">
-          <Zap className="h-5 w-5 text-cyan-400" />
-          <h3 className="text-base font-bold text-white">Demo Model Routing Policy</h3>
+          <Zap className="h-5 w-5 text-emerald-400" />
+          <h3 className="text-base font-bold text-zinc-100">Demo Model Routing Policy</h3>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-          <div className="rounded-lg bg-slate-900 p-4 border border-slate-800 space-y-2">
+          <div className="rounded-lg bg-zinc-900 p-4 border border-zinc-800 space-y-2">
             <span className="text-emerald-400 font-bold">Rule 1: Simple / Short Queries</span>
-            <p className="text-slate-300">
-              Route queries under 500 input tokens directly to <strong className="text-white">GPT-4o-mini</strong>. Saves up to ~94% in token cost with minimal quality trade-off (89% vs 93%).
+            <p className="text-zinc-300">
+              Route queries under 500 input tokens directly to <strong className="text-zinc-100">GPT-4o-mini</strong>. Saves up to ~94% in token cost with minimal quality trade-off (89% vs 93%).
             </p>
           </div>
 
-          <div className="rounded-lg bg-slate-900 p-4 border border-slate-800 space-y-2">
-            <span className="text-cyan-400 font-bold">Rule 2: Complex / High-Risk Requests</span>
-            <p className="text-slate-300">
-              Route policy inquiries, refund disputes, and multi-step requests to <strong className="text-white">GPT-4o / Claude 3.5 Sonnet</strong> for maximum accuracy and compliance.
+          <div className="rounded-lg bg-zinc-900 p-4 border border-zinc-800 space-y-2">
+            <span className="text-amber-400 font-bold">Rule 2: Complex / High-Risk Requests</span>
+            <p className="text-zinc-300">
+              Route policy inquiries, refund disputes, and multi-step requests to <strong className="text-zinc-100">GPT-4o / Claude 3.5 Sonnet</strong> for maximum accuracy and compliance.
             </p>
           </div>
         </div>

@@ -33,44 +33,44 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand */}
         <div className="flex items-center space-x-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 shadow-md shadow-cyan-500/20">
-            <Activity className="h-5 w-5 text-white" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-600 to-teal-800 shadow-md shadow-emerald-950/50 border border-emerald-500/30">
+            <Activity className="h-5 w-5 text-emerald-100" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-bold tracking-tight text-white text-lg">LLMControl</span>
-              <span className="rounded bg-cyan-950 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-400 border border-cyan-800/50">PROD-INTEL</span>
+              <span className="font-bold tracking-tight text-zinc-100 text-lg">LLMControl</span>
+              <span className="rounded bg-emerald-950 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 border border-emerald-800/60 uppercase tracking-wide">ENTERPRISE</span>
             </div>
-            <p className="text-xs text-slate-400">LLMOps Production Control Center</p>
+            <p className="text-xs text-zinc-400">LLMOps Production Control Center</p>
           </div>
         </div>
 
         {/* System Health Status Indicator */}
         <div className="flex items-center space-x-4">
-          <div className="hidden sm:flex items-center space-x-3 rounded-full bg-slate-900 px-3.5 py-1.5 border border-slate-800">
+          <div className="hidden sm:flex items-center space-x-3 rounded-full bg-zinc-900 px-3.5 py-1.5 border border-zinc-800">
             <div className="flex items-center space-x-2">
-              <span className="text-xs text-slate-400">AI Health Score:</span>
+              <span className="text-xs text-zinc-400">AI Health Score:</span>
               <span className={`text-sm font-bold ${healthScore >= 80 ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {healthScore} / 100
               </span>
-              <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300 font-medium">
+              <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-300 font-medium border border-zinc-700">
                 {healthGrade}
               </span>
             </div>
-            <div className="h-3.5 w-px bg-slate-800" />
+            <div className="h-3.5 w-px bg-zinc-800" />
             <div className="flex items-center space-x-1.5">
-              <span className={`h-2 w-2 rounded-full ${hasActiveIncident ? 'bg-amber-500 animate-ping' : 'bg-emerald-500'}`} />
-              <span className="text-xs font-medium text-slate-300">
+              <span className={`h-2 w-2 rounded-full ${hasActiveIncident ? 'bg-rose-500 animate-ping' : 'bg-emerald-500'}`} />
+              <span className="text-xs font-medium text-zinc-300">
                 {hasActiveIncident ? "Incident Active" : "Nominal SLAs"}
               </span>
             </div>
           </div>
 
-          <div className="rounded-md bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1 text-xs font-mono font-medium text-cyan-300">
+          <div className="rounded-md bg-emerald-950/60 border border-emerald-700/50 px-2.5 py-1 text-xs font-mono font-medium text-emerald-300">
             DEMO MODE (PYTHON API)
           </div>
         </div>
@@ -88,15 +88,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-all ${
                   isActive
-                    ? "bg-slate-800 text-cyan-400 shadow-sm border border-slate-700"
-                    : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                    ? "bg-zinc-900 text-emerald-400 shadow-sm border border-zinc-700/80"
+                    : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200"
                 }`}
               >
-                <Icon className={`h-4 w-4 ${isActive ? 'text-cyan-400' : 'text-slate-500'}`} />
+                <Icon className={`h-4 w-4 ${isActive ? 'text-emerald-400' : 'text-zinc-500'}`} />
                 <span>{tab.label}</span>
                 {tab.badge && (
                   <span className={`ml-1 rounded px-1.5 py-0.2 text-[9px] font-bold ${
-                    tab.badge === 'CRITICAL' ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                    tab.badge === 'CRITICAL' ? 'bg-rose-950 text-rose-400 border border-rose-800' : 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                   }`}>
                     {tab.badge}
                   </span>

@@ -62,17 +62,17 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
         <div>
           <div className="flex items-center space-x-2">
             <span className={`rounded px-2 py-0.5 text-xs font-bold ${
-              isResolved ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40" : "bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse"
+              isResolved ? "bg-emerald-950 text-emerald-400 border border-emerald-800" : "bg-rose-950 text-rose-400 border border-rose-800 animate-pulse"
             }`}>
               {isResolved ? "INCIDENT RESOLVED" : "ACTIVE CRITICAL INCIDENT"}
             </span>
-            <span className="text-xs font-mono text-slate-400">{incident.id}</span>
+            <span className="text-xs font-mono text-zinc-400">{incident.id}</span>
           </div>
-          <h1 className="text-2xl font-bold text-white mt-1">{incident.title}</h1>
+          <h1 className="text-2xl font-bold text-zinc-100 mt-1">{incident.title}</h1>
         </div>
 
         <div className="flex items-center space-x-3">
@@ -80,14 +80,14 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
             <button
               onClick={handleExecuteRollback}
               disabled={isExecuting}
-              className="flex items-center space-x-2 rounded-lg bg-rose-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-rose-500 transition disabled:opacity-50"
+              className="flex items-center space-x-2 rounded-lg bg-rose-700 hover:bg-rose-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg transition border border-rose-600/50 disabled:opacity-50"
             >
               <RotateCcw className={`h-4 w-4 ${isExecuting ? "animate-spin" : ""}`} />
               <span>{isExecuting ? "Executing Rollback..." : "Rollback to support-copilot-v2"}</span>
             </button>
           ) : (
-            <div className="flex items-center space-x-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-4 py-2 text-xs font-bold text-emerald-300">
-              <CheckCircle2 className="h-4 w-4" />
+            <div className="flex items-center space-x-2 rounded-lg bg-emerald-950/80 border border-emerald-800 px-4 py-2 text-xs font-bold text-emerald-300">
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
               <span>Prompt V2 Restored (SLAs Recovered)</span>
             </div>
           )}
@@ -96,16 +96,16 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
 
       {/* Incident Narrative Lifecycle Flow */}
       <div className="glass-panel rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">Incident Lifecycle & Telemetry Trace</h3>
+        <h3 className="text-sm font-semibold text-zinc-300 uppercase tracking-wider">Incident Lifecycle & Telemetry Trace</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="rounded-lg bg-slate-900/90 p-4 border border-slate-800 space-y-2">
+          <div className="rounded-lg bg-zinc-900/90 p-4 border border-zinc-800 space-y-2">
             <div className="flex items-center justify-between text-xs font-bold text-emerald-400">
               <span>1. Baseline State</span>
               <Check className="h-4 w-4" />
             </div>
-            <p className="text-xs font-mono text-slate-300">support-copilot-v2</p>
-            <p className="text-[11px] text-slate-400">Quality: 92% | Latency: 1.4s | Hallucination: 3.2%</p>
+            <p className="text-xs font-mono text-zinc-300">support-copilot-v2</p>
+            <p className="text-[11px] text-zinc-400">Quality: 92% | Latency: 1.4s | Hallucination: 3.2%</p>
           </div>
 
           <div className="rounded-lg bg-amber-950/40 p-4 border border-amber-800/50 space-y-2">
@@ -113,7 +113,7 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
               <span>2. Deployment</span>
               <AlertTriangle className="h-4 w-4" />
             </div>
-            <p className="text-xs font-mono text-slate-300">support-copilot-v3</p>
+            <p className="text-xs font-mono text-zinc-300">support-copilot-v3</p>
             <p className="text-[11px] text-amber-200">Deployed at 10:30 AM for policy expansion.</p>
           </div>
 
@@ -122,12 +122,12 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
               <span>3. Detection & Alert</span>
               <ShieldAlert className="h-4 w-4" />
             </div>
-            <p className="text-xs font-mono text-slate-300">Anomalies Fired</p>
+            <p className="text-xs font-mono text-zinc-300">Anomalies Fired</p>
             <p className="text-[11px] text-rose-200">Quality drop (-7%), P95 Latency (+26%), Hallucinations (+2.9%).</p>
           </div>
 
           <div className={`rounded-lg p-4 border space-y-2 ${
-            isResolved ? "bg-emerald-950/40 border-emerald-800/50 text-emerald-300" : "bg-slate-900 border-slate-800 text-slate-400"
+            isResolved ? "bg-emerald-950/40 border-emerald-800 text-emerald-300" : "bg-zinc-900 border-zinc-800 text-zinc-400"
           }`}>
             <div className="flex items-center justify-between text-xs font-bold">
               <span>4. Recovery</span>
@@ -141,29 +141,29 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
 
       {/* Root-Cause Analysis Evidence Logs (Generated by Python Engine) */}
       <div className="glass-panel rounded-xl p-6 space-y-5">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
           <div className="flex items-center space-x-2">
-            <Activity className="h-5 w-5 text-cyan-400" />
-            <h3 className="text-base font-bold text-white">Python Root-Cause Analysis (RCA)</h3>
+            <Activity className="h-5 w-5 text-emerald-400" />
+            <h3 className="text-base font-bold text-zinc-100">Python Root-Cause Analysis (RCA)</h3>
           </div>
-          <span className="rounded bg-cyan-950 px-2.5 py-1 text-xs font-mono text-cyan-300 border border-cyan-800/50">
+          <span className="rounded bg-emerald-950 px-2.5 py-1 text-xs font-mono text-emerald-300 border border-emerald-800">
             Confidence: {incident.root_cause_analysis?.confidence * 100}%
           </span>
         </div>
 
         <div className="space-y-3">
-          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Likely Cause</h4>
-          <div className="rounded-lg bg-slate-900 p-3.5 border border-slate-800 text-sm font-medium text-slate-200">
+          <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Likely Cause</h4>
+          <div className="rounded-lg bg-zinc-900 p-3.5 border border-zinc-800 text-sm font-medium text-zinc-200">
             {incident.root_cause_analysis?.likely_cause}
           </div>
         </div>
 
         <div className="space-y-3">
-          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Empirical Telemetry Evidence</h4>
-          <div className="rounded-lg bg-slate-900 p-4 border border-slate-800 space-y-2">
+          <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Empirical Telemetry Evidence</h4>
+          <div className="rounded-lg bg-zinc-900 p-4 border border-zinc-800 space-y-2">
             {incident.root_cause_analysis?.evidence?.map((item: string, idx: number) => (
-              <div key={idx} className="flex items-start space-x-2 text-xs text-slate-300 font-mono">
-                <span className="text-cyan-400 font-bold">•</span>
+              <div key={idx} className="flex items-start space-x-2 text-xs text-zinc-300 font-mono">
+                <span className="text-emerald-400 font-bold">•</span>
                 <span>{item}</span>
               </div>
             ))}
@@ -171,14 +171,14 @@ export const IncidentShowcaseView: React.FC<IncidentShowcaseViewProps> = ({
         </div>
 
         <div className="space-y-3">
-          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Actionable Product Recommendation</h4>
-          <div className="rounded-lg bg-cyan-950/30 p-4 border border-cyan-500/30 flex items-start space-x-3">
-            <CheckCircle2 className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+          <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Actionable Product Recommendation</h4>
+          <div className="rounded-lg bg-emerald-950/30 p-4 border border-emerald-800/60 flex items-start space-x-3">
+            <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-cyan-200">
+              <p className="text-sm font-semibold text-emerald-200">
                 {incident.root_cause_analysis?.primary_recommendation}
               </p>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-zinc-400 mt-1">
                 Executed via LLMControl Automated Deployment Gateway. Updates active prompt version reference instantly.
               </p>
             </div>

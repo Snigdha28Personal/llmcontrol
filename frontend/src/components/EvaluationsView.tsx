@@ -30,9 +30,9 @@ export const EvaluationsView: React.FC<EvaluationsViewProps> = ({ evaluations })
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-800 pb-4">
-        <h1 className="text-xl font-bold text-white">AI Quality Evaluation Engine</h1>
-        <p className="text-xs text-slate-400">
+      <div className="border-b border-zinc-800 pb-4">
+        <h1 className="text-xl font-bold text-zinc-100">AI Quality Evaluation Engine</h1>
+        <p className="text-xs text-zinc-400">
           Automated Python evaluation metrics for Relevance, Correctness, Groundedness (Hallucinations), Safety, and User Value Correlation.
         </p>
       </div>
@@ -40,27 +40,27 @@ export const EvaluationsView: React.FC<EvaluationsViewProps> = ({ evaluations })
       {/* Evaluation KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-4">
-          <span className="text-xs text-slate-400">Overall Quality</span>
+          <span className="text-xs text-zinc-400">Overall Quality</span>
           <div className="text-2xl font-bold text-emerald-400 mt-1">{Math.round(evals.overall_quality * 100)}%</div>
-          <p className="text-[11px] text-slate-500 mt-1">Weighted composite score</p>
+          <p className="text-[11px] text-zinc-500 mt-1">Weighted composite score</p>
         </div>
 
         <div className="glass-panel rounded-xl p-4">
-          <span className="text-xs text-slate-400">Groundedness</span>
-          <div className="text-2xl font-bold text-cyan-400 mt-1">{Math.round(evals.groundedness * 100)}%</div>
-          <p className="text-[11px] text-slate-500 mt-1">Context overlap & entity match</p>
+          <span className="text-xs text-zinc-400">Groundedness</span>
+          <div className="text-2xl font-bold text-teal-400 mt-1">{Math.round(evals.groundedness * 100)}%</div>
+          <p className="text-[11px] text-zinc-500 mt-1">Context overlap & entity match</p>
         </div>
 
         <div className="glass-panel rounded-xl p-4">
-          <span className="text-xs text-slate-400">Hallucination Rate</span>
+          <span className="text-xs text-zinc-400">Hallucination Rate</span>
           <div className="text-2xl font-bold text-amber-400 mt-1">{evals.hallucination_rate_pct}%</div>
-          <p className="text-[11px] text-slate-500 mt-1">Heuristic claim check</p>
+          <p className="text-[11px] text-zinc-500 mt-1">Heuristic claim check</p>
         </div>
 
         <div className="glass-panel rounded-xl p-4">
-          <span className="text-xs text-slate-400">User Satisfaction</span>
-          <div className="text-2xl font-bold text-purple-400 mt-1">{evals.user_satisfaction_pct}%</div>
-          <p className="text-[11px] text-slate-500 mt-1">Positive thumbs-up ratio</p>
+          <span className="text-xs text-zinc-400">User Satisfaction</span>
+          <div className="text-2xl font-bold text-emerald-300 mt-1">{evals.user_satisfaction_pct}%</div>
+          <p className="text-[11px] text-zinc-500 mt-1">Positive thumbs-up ratio</p>
         </div>
       </div>
 
@@ -68,16 +68,16 @@ export const EvaluationsView: React.FC<EvaluationsViewProps> = ({ evaluations })
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* By Prompt Version */}
         <div className="glass-panel rounded-xl p-5 space-y-4">
-          <h3 className="text-sm font-bold text-white">Quality Score by Prompt Version</h3>
+          <h3 className="text-sm font-bold text-zinc-100">Quality Score by Prompt Version</h3>
           <div className="space-y-3">
             {Object.entries(evals.by_prompt_version || {}).map(([pv, score]: [string, any]) => (
               <div key={pv} className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="font-mono text-slate-300">{pv}</span>
-                  <span className="font-bold text-cyan-400">{Math.round(score * 100)}%</span>
+                  <span className="font-mono text-zinc-300">{pv}</span>
+                  <span className="font-bold text-emerald-400">{Math.round(score * 100)}%</span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-900 overflow-hidden">
-                  <div className={`h-2 rounded-full ${score < 0.88 ? 'bg-amber-500' : 'bg-cyan-500'}`} style={{ width: `${score * 100}%` }} />
+                <div className="h-2 w-full rounded-full bg-zinc-900 overflow-hidden">
+                  <div className={`h-2 rounded-full ${score < 0.88 ? 'bg-amber-500' : 'bg-emerald-500'}`} style={{ width: `${score * 100}%` }} />
                 </div>
               </div>
             ))}
@@ -86,15 +86,15 @@ export const EvaluationsView: React.FC<EvaluationsViewProps> = ({ evaluations })
 
         {/* By Model */}
         <div className="glass-panel rounded-xl p-5 space-y-4">
-          <h3 className="text-sm font-bold text-white">Quality Score by Model</h3>
+          <h3 className="text-sm font-bold text-zinc-100">Quality Score by Model</h3>
           <div className="space-y-3">
             {Object.entries(evals.by_model || {}).map(([model, score]: [string, any]) => (
               <div key={model} className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="font-mono text-slate-300">{model}</span>
+                  <span className="font-mono text-zinc-300">{model}</span>
                   <span className="font-bold text-emerald-400">{Math.round(score * 100)}%</span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-900 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-zinc-900 overflow-hidden">
                   <div className="h-2 rounded-full bg-emerald-500" style={{ width: `${score * 100}%` }} />
                 </div>
               </div>
@@ -104,12 +104,12 @@ export const EvaluationsView: React.FC<EvaluationsViewProps> = ({ evaluations })
       </div>
 
       {/* AI PM Principle Banner */}
-      <div className="glass-panel rounded-xl p-5 bg-gradient-to-r from-slate-900 to-cyan-950/40 border border-cyan-500/20">
+      <div className="glass-panel rounded-xl p-5 bg-gradient-to-r from-zinc-900 to-emerald-950/40 border border-emerald-800/40">
         <div className="flex items-start space-x-3">
-          <Scale className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+          <Scale className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
           <div>
-            <h4 className="text-sm font-bold text-cyan-200">AI PM Evaluation Principle</h4>
-            <p className="text-xs text-slate-300 mt-1">
+            <h4 className="text-sm font-bold text-emerald-200">AI PM Evaluation Principle</h4>
+            <p className="text-xs text-zinc-300 mt-1">
               Automated LLM-as-a-Judge and heuristic groundedness scores provide rapid signal, but real user value must be validated by comparing automated metrics against user feedback loops.
             </p>
           </div>
