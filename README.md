@@ -3,6 +3,9 @@
 > **Operate AI like a production system.**  
 > Monitor quality, cost, latency, reliability, safety, prompt performance, model efficiency, and automated incident diagnosis for production LLM applications.
 
+- 🌐 **Live Vercel Application**: [https://frontend-hqs3r8wq6-snigdham28-3422s-projects.vercel.app](https://frontend-hqs3r8wq6-snigdham28-3422s-projects.vercel.app)
+- 📦 **GitHub Repository**: [https://github.com/Snigdha28Personal/llmcontrol](https://github.com/Snigdha28Personal/llmcontrol)
+
 ---
 
 ## 🎯 Problem Statement
